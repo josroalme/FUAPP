@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Gestor de Setlists - FUNK U</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#ff007f" />
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    body { background: #111; color: white; font-family: 'Rubik', sans-serif; padding: 2rem; text-align: center; }
+    .btn { background: #ff007f; border: none; padding: 10px 20px; margin: 10px; font-weight: bold; color: white; cursor: pointer; border-radius: 5px; }
+    ul { list-style: none; padding: 0; }
+    li { background: #222; margin: 5px 0; padding: 10px; border-radius: 5px; }
+  </style>
+</head>
+<body>
+  <h1>GESTOR DE SETLISTS</h1>
+  <h3>FUNK U</h3>
+
+  <button class="btn" onclick="loadSetlist()">Mostrar Setlist</button>
+  <button class="btn" onclick="exportSetlist()">Exportar</button>
+
+  <ul id="setlist"></ul>
+
+  <script>
+    const canciones = [
+      { titulo: "Boogie Nights", artista: "Heatwave", duracion: "4:57", afinacion: "E" },
+      { titulo: "Play That Funky Music", artista: "Wild Cherry", duracion: "5:00", afinacion: "Eb" },
+      { titulo: "Le Freak", artista: "Chic", duracion: "5:32", afinacion: "E" }
+    ];
+
+    function loadSetlist() {
+      const list = document.getElementById("setlist");
+      list.innerHTML = "";
+      canciones.forEach(c => {
+        const item = document.createElement("li");
+        item.textContent = `${c.titulo} - ${c.artista} (${c.duracion}) [${c.afinacion}]`;
+        list.appendChild(item);
+      });
+    }
+
+    function exportSetlist() {
+      const text = canciones.map(c => `${c.titulo} - ${c.artista} (${c.duracion}) [${c.afinacion}]`).join("\n");
+      const blob = new Blob([text], { type: "text/plain" });
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(blob);
+      link.download = "setlist.txt";
+      link.click();
+    }
+
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('service-worker.js')
+        .then(reg => console.log('SW registrado', reg))
+        .catch(err => console.error('SW error', err));
+    }
+  </script>
+</body>
+</html>
